@@ -1,0 +1,103 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Aluno {
+    int id;
+    char nome[50];
+    char turma[10];
+    char curso[30];
+};
+
+int main() {
+    struct Aluno turma[] = {
+        {1, "Amanda Silva", "A1", "Informática"},
+        {2, "Bruno Silva", "B2", "Alimentos"},
+        {3, "Giselly Sousa", "A1", "Administração"},
+        {4, "Daniela Alves", "B2", "Informática"},
+        {5, "Erick Mendes", "A1", "Alimentos"},
+        {6, "Ronielson Rocha", "B2", "Administração"},
+        {7, "Joao Martins", "B2", "Alimentos"},
+        {8, "Helena Pires", "A1", "Informática"},
+        {9, "Igor Farias", "B2", "Administração"},
+        {10, "Emilli Alves", "B2", "Alimentos"}
+    };
+
+    int tamanho = sizeof(turma) / sizeof(turma[0]);
+    int opcao;
+    int encontrado = 0;
+
+    printf("1 - Buscar por ID\n");
+    printf("2 - Buscar por Nome\n");
+    printf("3 - Buscar por Matricula\n");
+    printf("Escolha uma opcao: ");
+    scanf("%d", &opcao);
+
+    if (opcao == 1) {
+        int busca_id;
+        printf("Digite o ID: ");
+        scanf("%d", &busca_id);
+
+        for (int i = 0; i < tamanho; i++) {
+            if (turma[i].id == busca_id) {
+                printf("\nAluno encontrado:\n");
+                printf("ID: %d\n", turma[i].id);
+                printf("Matricula: 2026/%d/♡\n", turma[i].id);
+                printf("Nome: %s\n", turma[i].nome);
+                printf("Turma: %s\n", turma[i].turma);
+                printf("Curso: %s\n", turma[i].curso);
+
+                encontrado = 1;
+                break;
+            }
+        }
+    }
+
+    else if (opcao == 2) {
+        char busca_nome[50];
+
+        printf("Digite o nome: ");
+        scanf(" %[^\n]", busca_nome);
+
+        for (int i = 0; i < tamanho; i++) {
+            if (strcmp(turma[i].nome, busca_nome) == 0) {
+                printf("\nAluno encontrado:\n");
+                printf("ID: %d\n", turma[i].id);
+                printf("Matricula: 2026/%d/♡\n", turma[i].id);
+                printf("Nome: %s\n", turma[i].nome);
+                printf("Turma: %s\n", turma[i].turma);
+                printf("Curso: %s\n", turma[i].curso);
+
+                encontrado = 1;
+                break;
+            }
+        }
+    }
+
+    else if (opcao == 3) {
+        int ano, id;
+        char simbolo;
+
+        printf("Digite a matricula (formato 2026/id/@): ");
+        scanf("%d/%d/%c", &ano, &id, &simbolo);
+
+        for (int i = 0; i < tamanho; i++) {
+            if (turma[i].id == id && ano == 2026) {
+                printf("\nAluno encontrado:\n");
+                printf("ID: %d\n", turma[i].id);
+                printf("Matricula: 2026/%d/♡\n", turma[i].id);
+                printf("Nome: %s\n", turma[i].nome);
+                printf("Turma: %s\n", turma[i].turma);
+                printf("Curso: %s\n", turma[i].curso);
+
+                encontrado = 1;
+                break;
+            }
+        }
+    }
+
+    if (!encontrado) {
+        printf("\nAluno nao encontrado!\n");
+    }
+
+    return 0;
+}
